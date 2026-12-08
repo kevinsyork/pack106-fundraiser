@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <base target="_top">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1">
+
+  <title>
+    Pack 106 Fundraiser - Admin
+  </title>
+
+
+  <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow:
+        0 2px 10px rgba(0,0,0,0.1);
+    }
+
+
+    h1 {
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+
+    /* ========================= */
+    /* LOGIN */
+    /* ========================= */
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px;
+      border: 2px solid #888;
+      border-radius: 6px;
+      font-size: 16px;
+      background: white;
+      color: #222;
+    }
+
+
+    button {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+
+    .login-button {
+      background: #222;
+      color: white;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+
+    .login-error {
+      color: #b00020;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+
+    #dashboard {
+      display: none;
+    }
+
+
+    /* ========================= */
+    /* STATISTICS */
+    /* ========================= */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(4, 1fr);
+
+      gap: 12px;
+
+      margin-bottom: 30px;
+    }
+
+
+    .stat-card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      background: #fafafa;
+    }
+
+
+    .stat-label {
+      font-size: 13px;
+      color: #666;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+
+    .stat-subtext {
+      font-size: 12px;
+      color: #777;
+      margin-top: 5px;
+    }
+
+
+    .refresh-button {
+      display: block;
+      margin: 0 auto 25px auto;
+      background: #eee;
+      color: #333;
+      font-size: 13px;
+      padding: 9px 15px;
+    }
+
+
+    /* ========================= */
+    /* SEARCH */
+    /* ========================= */
+
+    .search-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 25px;
+      width: 100%;
+    }
+
+
+    .search-input-container {
+      flex: 1;
+      min-width: 0;
+    }
+
+
+    .search-label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+
+    .search-box input {
+      display: block;
+      width: 100%;
+      height: 50px;
+      box-sizing: border-box;
+      padding: 12px;
+      border: 2px solid #888;
+      border-radius: 6px;
+      background: white;
+      color: #222;
+      font-size: 18px;
+      margin: 0;
+    }
+
+
+    .search-button {
+      flex: 0 0 120px;
+      width: 120px;
+      height: 50px;
+      background: #222;
+      color: white;
+      margin: 0;
+    }
+
+
+    /* ========================= */
+    /* ORDERS */
+    /* ========================= */
+
+    .order-card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 15px;
+    }
+
+
+    .order-number {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+
+    .status {
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+
+    .status-no {
+      background: #f8d7da;
+    }
+
+
+    .status-yes {
+      background: #d4edda;
+    }
+
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+
+    .paid-button {
+      background: #28a745;
+      color: white;
+      flex: 1;
+    }
+
+
+    .pickup-button {
+      background: #007bff;
+      color: white;
+      flex: 1;
+    }
+
+
+    .message {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+
+
+    /* ========================= */
+    /* MOBILE */
+    /* ========================= */
+
+    @media (max-width: 700px) {
+
+      .stats-grid {
+        grid-template-columns:
+          repeat(2, 1fr);
+      }
+
+    }
+
+
+    @media (max-width: 600px) {
+
+      .search-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+
+      .search-input-container {
+        width: 100%;
+      }
+
+
+      .search-button {
+        width: 100%;
+        flex: none;
+      }
+
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+
+      .order-row {
+        flex-direction: column;
+        gap: 5px;
+      }
+
+    }
+
+
+    /* ========================= */
+    /* NOTIFY LIST */
+    /* ========================= */
+
+    .notify-panel {
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 3px solid #092d54;
+    }
+
+    .notify-panel h2 {
+      margin: 0 0 6px;
+      color: #092d54;
+    }
+
+    .notify-help {
+      margin: 0 0 16px;
+      color: #555;
+      line-height: 1.45;
+    }
+
+    .notify-count {
+      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #f2f6fa;
+      color: #092d54;
+      font-weight: bold;
+      line-height: 1.5;
+    }
+
+    .notify-panel label {
+      display: block;
+      margin: 14px 0 6px;
+      font-weight: bold;
+    }
+
+    .notify-panel textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 160px;
+      padding: 14px;
+      border: 2px solid #888;
+      border-radius: 6px;
+      font: 16px/1.45 Arial, sans-serif;
+      color: #222;
+      resize: vertical;
+    }
+
+    .notify-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .notify-test {
+      background: #e8edf2;
+      color: #092d54;
+    }
+
+    .notify-send {
+      background: #c82026;
+      color: #fff;
+    }
+
+    .notify-panel button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .notify-status {
+      margin-top: 14px;
+      font-weight: bold;
+      line-height: 1.45;
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ============================= -->
+<!-- LOGIN -->
+<!-- ============================= -->
+
+<div
+  class="container"
+  id="login">
+
+
+  <h1>
+    Pack 106
+  </h1>
+
+
+  <div class="subtitle">
+
+    Boston Butt Fundraiser
+
+    <br>
+
+    Volunteer Dashboard
+
+  </div>
+
+
+  <label for="password">
+    Admin Password
+  </label>
+
+
+  <input
+    type="password"
+    id="password"
+    autocomplete="current-password"
+    onkeydown="handleEnter(event)">
+
+
+  <button
+    class="login-button"
+    onclick="login()">
+
+    LOG IN
+
+  </button>
+
+
+  <div
+    id="loginError"
+    class="login-error">
+  </div>
+
+
+</div>
+
+
+
+<!-- ============================= -->
+<!-- DASHBOARD -->
+<!-- ============================= -->
+
+<div
+  class="container"
+  id="dashboard">
+
+
+  <h1>
+    Pack 106
+  </h1>
+
+
+  <div class="subtitle">
+
+    Boston Butt Fundraiser —
+    Volunteer Dashboard
+
+  </div>
+
+
+
+  <!-- ========================= -->
+  <!-- STATISTICS -->
+  <!-- ========================= -->
+
+  <div class="stats-grid">
+
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Orders
+      </div>
+
+      <div
+        class="stat-value"
+        id="statOrders">
+        —
+      </div>
+
+    </div>
+
+
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Butts Sold
+      </div>
+
+      <div
+        class="stat-value"
+        id="statButts">
+        —
+      </div>
+
+      <div
+        class="stat-subtext"
+        id="statRemaining">
+        —
+      </div>
+
+    </div>
+
+
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Sales
+      </div>
+
+      <div
+        class="stat-value"
+        id="statSales">
+        —
+      </div>
+
+    </div>
+
+
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Paid
+      </div>
+
+      <div
+        class="stat-value"
+        id="statPaid">
+        —
+      </div>
+
+      <div
+        class="stat-subtext"
+        id="statUnpaid">
+        —
+      </div>
+
+    </div>
+
+
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Picked Up
+      </div>
+
+      <div
+        class="stat-value"
+        id="statPickedUp">
+        —
+      </div>
+
+      <div
+        class="stat-subtext"
+        id="statWaiting">
+        —
+      </div>
+
+    </div>
+
+
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Paid Butts
+      </div>
+
+      <div
+        class="stat-value"
+        id="statPaidButts">
+        —
+      </div>
+
+    </div>
+
+
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Picked Up Butts
+      </div>
+
+      <div
+        class="stat-value"
+        id="statPickedUpButts">
+        —
+      </div>
+
+    </div>
+
+
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Inventory
+      </div>
+
+      <div
+        class="stat-value"
+        id="statInventory">
+        —
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <button
+    class="refresh-button"
+    onclick="loadDashboard()">
+
+    ↻ REFRESH DASHBOARD
+
+  </button>
+
+
+
+  <!-- ========================= -->
+  <!-- SEARCH -->
+  <!-- ========================= -->
+
+  <div class="search-box">
+
+
+    <div class="search-input-container">
+
+      <label
+        class="search-label"
+        for="search">
+
+        Search Orders
+
+      </label>
+
+
+      <input
+        type="text"
+        id="search"
+        placeholder="Enter order number, name, or phone"
+        autocomplete="off"
+        onkeydown="handleSearchEnter(event)">
+
+    </div>
+
+
+    <button
+      class="search-button"
+      onclick="searchOrders()">
+
+      SEARCH
+
+    </button>
+
+
+  </div>
+
+
+
+  <!-- ========================= -->
+  <!-- RESULTS -->
+  <!-- ========================= -->
+
+  <div id="results">
+
+    <div class="message">
+
+      Search for an order to begin.
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================= -->
+  <!-- NOTIFY LIST -->
+  <!-- ========================= -->
+
+  <div class="notify-panel">
+
+    <h2>Notify List</h2>
+
+    <p class="notify-help">
+      People who signed up at pack106.ucheelodge.com/notify to hear about the
+      next sale. Write one message and send it to everyone at once. Each email
+      greets the person by first name and includes an unsubscribe link. The
+      full list is in the "Notify List" tab of the Google Sheet.
+    </p>
+
+    <div class="notify-count" id="notifyCount">Loading…</div>
+
+    <label for="notifySubject">Subject</label>
+    <input
+      type="text"
+      id="notifySubject"
+      maxlength="150"
+      placeholder="Pack 106 Boston Butt orders are open!">
+
+    <label for="notifyMessage">Message</label>
+    <textarea
+      id="notifyMessage"
+      maxlength="5000"
+      placeholder="Orders for our 2027 Boston Butt sale are now open. Pickup is Saturday, ... Order at the link below."></textarea>
+
+    <label for="notifyTestEmail">Send a test to (your email)</label>
+    <input
+      type="email"
+      id="notifyTestEmail"
+      maxlength="254"
+      placeholder="you@example.com">
+
+    <div class="notify-actions">
+      <button class="notify-test" id="notifyTestButton" onclick="sendNotifyTest()">
+        SEND A TEST TO ME
+      </button>
+      <button class="notify-send" id="notifySendButton" onclick="sendNotifyAll()">
+        SEND TO EVERYONE
+      </button>
+    </div>
+
+    <div class="notify-status" id="notifyStatus"></div>
+
+  </div>
+
+
+</div>
+
+
+
+<script>
+
+
+let adminToken = null;
+
+
+
+// ==================================
+// LOGIN
+// ==================================
+
+function login() {
+
+
+  const password =
+    document.getElementById("password")
+      .value;
+
+
+  if (!password) {
+
+    document.getElementById("loginError")
+      .textContent =
+      "Please enter the admin password.";
+
+    return;
+
+  }
+
+
+  document.getElementById("loginError")
+    .textContent =
+    "Logging in...";
+
+
+  google.script.run
+
+    .withSuccessHandler(function(token) {
+
+
+      adminToken = token;
+
+
+      document.getElementById("login")
+        .style.display = "none";
+
+
+      document.getElementById("dashboard")
+        .style.display = "block";
+
+
+      document.getElementById("password")
+        .value = "";
+
+
+      loadDashboard();
+
+      loadNotifyStats();
+
+    })
+
+
+    .withFailureHandler(function(error) {
+
+      document.getElementById("loginError")
+        .textContent =
+        error.message;
+
+    })
+
+
+    .adminLogin(password);
+
+}
+
+
+
+// ==================================
+// LOAD DASHBOARD
+// ==================================
+
+function loadDashboard() {
+
+
+  google.script.run
+
+    .withSuccessHandler(function(stats) {
+
+
+      document.getElementById("statOrders")
+        .textContent =
+        stats.totalOrders;
+
+
+      document.getElementById("statButts")
+        .textContent =
+        stats.totalButts;
+
+
+      document.getElementById("statSales")
+        .textContent =
+        "$" +
+        Number(stats.totalSales)
+          .toFixed(2);
+
+
+      document.getElementById("statPaid")
+        .textContent =
+        stats.paidOrders;
+
+
+      document.getElementById("statUnpaid")
+        .textContent =
+        stats.unpaidOrders +
+        " unpaid";
+
+
+      document.getElementById("statPickedUp")
+        .textContent =
+        stats.pickedUpOrders;
+
+
+      document.getElementById("statWaiting")
+        .textContent =
+        stats.waitingOrders +
+        " waiting";
+
+
+      document.getElementById("statPaidButts")
+        .textContent =
+        stats.paidButts;
+
+
+      document.getElementById("statPickedUpButts")
+        .textContent =
+        stats.pickedUpButts;
+
+
+document.getElementById("statInventory")
+  .textContent =
+  stats.remainingInventory;
+
+
+document.getElementById("statRemaining")
+  .textContent =
+  stats.startingInventory +
+  " starting";
+
+    })
+
+
+    .withFailureHandler(function(error) {
+
+      alert(
+        "Unable to load dashboard:\n\n" +
+        error.message
+      );
+
+    })
+
+
+    .getDashboardStats(adminToken);
+
+}
+
+
+
+// ==================================
+// ENTER KEY LOGIN
+// ==================================
+
+function handleEnter(event) {
+
+  if (event.key === "Enter") {
+
+    login();
+
+  }
+
+}
+
+
+
+// ==================================
+// ENTER KEY SEARCH
+// ==================================
+
+function handleSearchEnter(event) {
+
+  if (event.key === "Enter") {
+
+    searchOrders();
+
+  }
+
+}
+
+
+
+// ==================================
+// SEARCH
+// ==================================
+
+function searchOrders() {
+
+
+  const search =
+    document.getElementById("search")
+      .value
+      .trim();
+
+
+  if (!search) {
+
+    alert(
+      "Enter an order number, name, or phone number."
+    );
+
+    return;
+
+  }
+
+
+  document.getElementById("results")
+    .innerHTML =
+    '<div class="message">Searching...</div>';
+
+
+  google.script.run
+
+    .withSuccessHandler(function(orders) {
+
+      displayOrders(orders);
+
+    })
+
+
+    .withFailureHandler(function(error) {
+
+      document.getElementById("results")
+        .innerHTML =
+        '<div class="message">' +
+        error.message +
+        '</div>';
+
+    })
+
+
+    .searchOrders(
+      search,
+      adminToken
+    );
+
+}
+
+
+
+// ==================================
+// DISPLAY ORDERS
+// ==================================
+
+function displayOrders(orders) {
+
+
+  const results =
+    document.getElementById("results");
+
+
+  if (!orders || orders.length === 0) {
+
+    results.innerHTML =
+      '<div class="message">' +
+      'No orders found.' +
+      '</div>';
+
+    return;
+
+  }
+
+
+  results.innerHTML = "";
+
+
+  orders.forEach(function(order) {
+
+
+    const paidClass =
+      order.paid === "YES"
+        ? "status-yes"
+        : "status-no";
+
+
+    const pickupClass =
+      order.pickup === "YES"
+        ? "status-yes"
+        : "status-no";
+
+
+    const card =
+      document.createElement("div");
+
+
+    card.className =
+      "order-card";
+
+
+    card.innerHTML = `
+
+      <div class="order-header">
+
+        <div class="order-number">
+          ${order.orderNumber}
+        </div>
+
+        <div>
+          ${order.quantity}
+          Boston Butt${order.quantity == 1 ? "" : "s"}
+        </div>
+
+      </div>
+
+
+      <div class="order-row">
+
+        <span>Customer</span>
+
+        <strong>
+          ${order.name}
+        </strong>
+
+      </div>
+
+
+      <div class="order-row">
+
+        <span>Phone</span>
+
+        <strong>
+          ${order.phone}
+        </strong>
+
+      </div>
+
+
+      <div class="order-row">
+
+        <span>Email</span>
+
+        <strong>
+          ${order.email || "Not provided"}
+        </strong>
+
+      </div>
+
+
+      <div class="order-row">
+
+        <span>Total</span>
+
+        <strong>
+          $${Number(order.total).toFixed(2)}
+        </strong>
+
+      </div>
+
+
+      <div class="order-row">
+
+        <span>Payment Method</span>
+
+        <strong>
+          ${order.paymentMethod}
+        </strong>
+
+      </div>
+
+
+      <div class="order-row">
+
+        <span>Paid</span>
+
+        <span class="status ${paidClass}">
+          ${order.paid}
+        </span>
+
+      </div>
+
+
+      <div class="order-row">
+
+        <span>Picked Up</span>
+
+        <span class="status ${pickupClass}">
+          ${order.pickup}
+        </span>
+
+      </div>
+
+
+      <div class="action-buttons">
+
+        <button
+          class="paid-button"
+          onclick="markPaid('${order.orderNumber}')">
+
+          ${order.paid === "YES"
+            ? "MARK UNPAID"
+            : "MARK PAID"}
+
+        </button>
+
+
+        <button
+          class="pickup-button"
+          onclick="markPickedUp('${order.orderNumber}')">
+
+          ${order.pickup === "YES"
+            ? "MARK NOT PICKED UP"
+            : "MARK PICKED UP"}
+
+        </button>
+
+      </div>
+
+    `;
+
+
+    results.appendChild(card);
+
+  });
+
+}
+
+
+
+// ==================================
+// MARK PAID
+// ==================================
+
+function markPaid(orderNumber) {
+
+
+  google.script.run
+
+    .withSuccessHandler(function() {
+
+      searchOrders();
+
+      loadDashboard();
+
+    })
+
+
+    .withFailureHandler(function(error) {
+
+      alert(error.message);
+
+    })
+
+
+    .togglePaid(
+      orderNumber,
+      adminToken
+    );
+
+}
+
+
+
+// ==================================
+// MARK PICKED UP
+// ==================================
+
+function markPickedUp(orderNumber) {
+
+
+  google.script.run
+
+    .withSuccessHandler(function() {
+
+      searchOrders();
+
+      loadDashboard();
+
+    })
+
+
+    .withFailureHandler(function(error) {
+
+      alert(error.message);
+
+    })
+
+
+    .togglePickup(
+      orderNumber,
+      adminToken
+    );
+
+}
+
+
+
+// ==================================
+// NOTIFY LIST
+// ==================================
+
+function setNotifyStatus(text, color) {
+  const el = document.getElementById("notifyStatus");
+  el.textContent = text;
+  el.style.color = color || "#092d54";
+}
+
+
+function setNotifyBusy(busy) {
+  document.getElementById("notifyTestButton").disabled = busy;
+  document.getElementById("notifySendButton").disabled = busy;
+}
+
+
+function loadNotifyStats() {
+
+  try {
+    const saved = localStorage.getItem("notifyTestEmail");
+    const box = document.getElementById("notifyTestEmail");
+    if (saved && !box.value) box.value = saved;
+  } catch (e) {}
+
+  google.script.run
+
+    .withSuccessHandler(function(stats) {
+
+      document.getElementById("notifyCount").textContent =
+        stats.subscribed + " subscribed" +
+        (stats.unsubscribed ? " (" + stats.unsubscribed + " unsubscribed)" : "") +
+        " · Google lets this account send " + stats.dailyQuotaLeft +
+        " more emails today.";
+
+    })
+
+    .withFailureHandler(function(error) {
+      document.getElementById("notifyCount").textContent =
+        "Could not load the list: " + error.message;
+    })
+
+    .getNotifyStats(adminToken);
+
+}
+
+
+function readNotifyForm() {
+  return {
+    subject: document.getElementById("notifySubject").value.trim(),
+    message: document.getElementById("notifyMessage").value.trim()
+  };
+}
+
+
+function sendNotifyTest() {
+
+  const form = readNotifyForm();
+
+  if (!form.subject || !form.message) {
+    setNotifyStatus("Enter a subject and a message first.", "#b00020");
+    return;
+  }
+
+  const testEmail =
+    document.getElementById("notifyTestEmail").value.trim();
+
+  if (!testEmail) {
+    setNotifyStatus("Enter your email address to send the test to.", "#b00020");
+    return;
+  }
+
+  try { localStorage.setItem("notifyTestEmail", testEmail); } catch (e) {}
+
+  setNotifyBusy(true);
+  setNotifyStatus("Sending a test…");
+
+  google.script.run
+
+    .withSuccessHandler(function(result) {
+      setNotifyBusy(false);
+      setNotifyStatus("Test sent to " + result.sentTo + ". Check your inbox.");
+      loadNotifyStats();
+    })
+
+    .withFailureHandler(function(error) {
+      setNotifyBusy(false);
+      setNotifyStatus(error.message, "#b00020");
+    })
+
+    .sendAnnouncementTest(form.subject, form.message, testEmail, adminToken);
+
+}
+
+
+function sendNotifyAll() {
+
+  const form = readNotifyForm();
+
+  if (!form.subject || !form.message) {
+    setNotifyStatus("Enter a subject and a message first.", "#b00020");
+    return;
+  }
+
+  if (!confirm(
+    "Send \"" + form.subject + "\" to everyone on the Notify List?\n\n" +
+    "People who already received this subject this year are skipped."
+  )) {
+    return;
+  }
+
+  setNotifyBusy(true);
+  setNotifyStatus("Sending… this can take a minute for a long list.");
+
+  google.script.run
+
+    .withSuccessHandler(function(result) {
+
+      setNotifyBusy(false);
+
+      let text = "Sent to " + result.sent + " " +
+        (result.sent === 1 ? "person" : "people") + ".";
+
+      if (result.remaining) {
+        text += " " + result.remaining +
+          " still waiting: Google's daily email limit was reached. " +
+          "Press SEND TO EVERYONE again tomorrow (same subject) to finish.";
+      }
+
+      if (result.failed) {
+        text += " " + result.failed + " could not be sent (bad addresses?).";
+      }
+
+      setNotifyStatus(text, result.remaining || result.failed ? "#b00020" : "#092d54");
+      loadNotifyStats();
+
+    })
+
+    .withFailureHandler(function(error) {
+      setNotifyBusy(false);
+      setNotifyStatus(error.message, "#b00020");
+    })
+
+    .sendAnnouncement(form.subject, form.message, adminToken);
+
+}
+
+
+</script>
+
+</body>
+
+</html>

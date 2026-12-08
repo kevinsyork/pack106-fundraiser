@@ -1,0 +1,22 @@
+name = "pack106-fundraiser"
+main = "src/index.js"
+compatibility_date = "2026-08-20"
+
+# Live at pack106.ucheelodge.com (subdomain; the root ucheelodge.com is reserved for the lodge site).
+# Cloudflare creates the DNS record for this custom domain on the first deploy.
+# Keep the workers.dev address on as a fallback.
+workers_dev = true
+routes = [
+  { pattern = "pack106.ucheelodge.com", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+# Master switch for taking orders. "true" = sale open, anything else = closed.
+ORDERS_OPEN = "false"
+
+# TODO: the Pack's own Apps Script Web App /exec URL (see CLAUDE.md, "First-time setup").
+APPS_SCRIPT_URL = "https://script.google.com/macros/s/TODO-PACK-DEPLOYMENT-ID/exec"

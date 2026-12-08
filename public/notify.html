@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Notified | Pack 106 Boston Butt Fundraiser</title>
+  <meta name="description" content="Sign up to hear when Pack 106 opens orders for its next Boston butt fundraiser.">
+
+<style>
+  /* Matches the order page: navy #092d54, red #c82026, white; Arial, heavy weights. */
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #f5f5f3;
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .container {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+  }
+
+  /* ---------- Header band ---------- */
+
+  .band {
+    position: relative;
+    overflow: hidden;
+    padding: 40px 28px 96px;
+    background: linear-gradient(135deg, #071b30 0%, #092d54 58%, #123f68 100%);
+    border-bottom: 6px solid #c82026;
+    color: #fff;
+    text-align: center;
+  }
+
+  .band::before,
+  .band::after {
+    content: "\269C";
+    position: absolute;
+    top: 46%;
+    transform: translateY(-50%);
+    font-size: 170px;
+    line-height: 1;
+    color: rgba(255, 255, 255, .06);
+    pointer-events: none;
+  }
+
+  .band::before { left: 22px; }
+  .band::after  { right: 22px; }
+
+  .back {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    color: rgba(255, 255, 255, .85);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .back:hover { color: #fff; text-decoration: underline; }
+
+  .badge {
+    display: inline-block;
+    padding: 7px 16px;
+    background: #c82026;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .3);
+  }
+
+  h1 {
+    margin: 16px auto 12px;
+    max-width: 720px;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 900;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  .lead {
+    margin: 0 auto;
+    max-width: 600px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, .9);
+  }
+
+  /* ---------- Form card ---------- */
+
+  .card {
+    position: relative;
+    width: min(560px, calc(100% - 32px));
+    margin: -64px auto 40px;
+    padding: 30px 30px 26px;
+    background: #fff;
+    border-top: 6px solid #092d54;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(9, 45, 84, .18);
+  }
+
+  .card h2 {
+    margin: 0 0 6px;
+    color: #092d54;
+    font-size: 24px;
+    font-weight: 900;
+  }
+
+  .card .sub {
+    margin: 0 0 20px;
+    color: #555;
+    line-height: 1.45;
+  }
+
+  label {
+    display: block;
+    margin: 16px 0 7px;
+    color: #092d54;
+    font-weight: 900;
+  }
+
+  input[type=text],
+  input[type=email] {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 2px solid #b9c3cf;
+    border-radius: 6px;
+    font: 16px Arial, Helvetica, sans-serif;
+    color: #111;
+    background: #fff;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #092d54;
+    box-shadow: 0 0 0 3px rgba(9, 45, 84, .18);
+  }
+
+  /* Hidden from people; bots fill it in. */
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .submit {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 6px;
+    background: #c82026;
+    color: #fff;
+    font: 900 18px Arial, Helvetica, sans-serif;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(200, 32, 38, .3);
+  }
+
+  .submit:hover { background: #a8191f; }
+  .submit:focus-visible { outline: 3px solid #092d54; outline-offset: 3px; }
+  .submit:disabled { opacity: .65; cursor: wait; }
+
+  .error {
+    min-height: 20px;
+    margin-top: 12px;
+    color: #b00020;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .privacy {
+    margin: 10px 0 0;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  /* ---------- Result states ---------- */
+
+  .done { display: none; text-align: center; }
+
+  .done-icon {
+    width: 64px;
+    height: 64px;
+    margin: 4px auto 12px;
+    color: #fff;
+    background: #092d54;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+
+  .done-icon svg { width: 34px; height: 34px; }
+
+  .done h2 { margin-bottom: 8px; }
+
+  .done p {
+    margin: 0 auto 8px;
+    max-width: 420px;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  .home-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: #c82026;
+    font-weight: 900;
+    text-decoration: none;
+  }
+
+  .home-link:hover { text-decoration: underline; }
+
+  .card.is-done form,
+  .card.is-done .intro { display: none; }
+
+  .card.is-done .done { display: block; }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    margin-top: auto;
+    padding: 26px 20px;
+    background: #092d54;
+    border-top: 6px solid #c82026;
+    color: #fff;
+    text-align: center;
+  }
+
+  .footer-title { font-size: 18px; font-weight: 900; letter-spacing: 1px; }
+  .footer-copy { margin-top: 6px; color: rgba(255, 255, 255, .8); font-size: 14px; }
+
+  @media (max-width: 600px) {
+    .band { padding: 52px 18px 88px; }
+    .band::before, .band::after { display: none; }
+    .back { left: 16px; top: 14px; }
+    .lead { font-size: 16px; }
+    .card { padding: 24px 20px 22px; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header class="band">
+    <a class="back" href="/">&larr; Pack 106 Fundraiser</a>
+    <div class="badge">Pack 106 Boston Butts</div>
+    <h1>Be the First to Know When Orders Open</h1>
+    <p class="lead">
+      Our Boston butt sale for pickup on April 17, 2027 opens soon. Leave your name and
+      email and we'll let you know as soon as you can order.
+    </p>
+  </header>
+
+  <main class="card" id="card" aria-live="polite">
+
+    <div class="intro">
+      <h2>Get notified</h2>
+      <p class="sub">One email when orders open, plus the occasional fundraiser reminder.</p>
+    </div>
+
+    <form id="signupForm" novalidate>
+
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required>
+
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required>
+
+      <div class="hp" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="submit" id="submitBtn" type="submit">Notify me</button>
+
+      <div class="error" id="error" role="alert"></div>
+
+      <p class="privacy">
+        We'll only use your email for Pack 106 fundraiser news and never share it.
+        Every email has an unsubscribe link.
+      </p>
+
+    </form>
+
+    <div class="done" id="done">
+      <div class="done-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 id="doneTitle">You're on the list!</h2>
+      <p id="doneText">We'll email you as soon as orders open for our next sale. Thank you for supporting Pack 106!</p>
+      <a class="home-link" href="/">&larr; Back to the fundraiser page</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-title">&#9884; &nbsp; PREPARED. FOR LIFE. &nbsp; &#9884;</div>
+    <div class="footer-copy">Thank you for supporting Pack 106!</div>
+  </footer>
+
+</div>
+
+<script>
+{
+  const card = document.getElementById("card");
+  const form = document.getElementById("signupForm");
+  const btn = document.getElementById("submitBtn");
+  const errorEl = document.getElementById("error");
+
+  const showDone = (title, text) => {
+    document.getElementById("doneTitle").textContent = title;
+    document.getElementById("doneText").textContent = text;
+    card.classList.add("is-done");
+  };
+
+  const post = (payload) =>
+    fetch("/api/notify", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    }).then((r) => r.json().catch(() => ({ success: false, error: "Something went wrong. Please try again." })));
+
+  // Unsubscribe links in announcement emails land here: /notify?unsubscribe=TOKEN
+  const token = new URLSearchParams(location.search).get("unsubscribe");
+
+  if (token) {
+    document.querySelector(".intro h2").textContent = "Unsubscribing…";
+    document.querySelector(".intro .sub").textContent = "One moment while we remove you from the list.";
+    form.style.display = "none";
+
+    post({ action: "unsubscribe", token }).then((res) => {
+      if (res.success) {
+        showDone(
+          "You've been unsubscribed",
+          "You won't get any more fundraiser emails from Pack 106. Changed your mind? You can sign up again on this page anytime."
+        );
+        history.replaceState(null, "", location.pathname);
+      } else {
+        document.querySelector(".intro h2").textContent = "We couldn't unsubscribe you";
+        document.querySelector(".intro .sub").textContent =
+          (res.error || "Please try the link again.") + " You can also reply to any of our emails and we'll remove you.";
+      }
+    }).catch(() => {
+      document.querySelector(".intro h2").textContent = "We couldn't unsubscribe you";
+      document.querySelector(".intro .sub").textContent = "Please check your connection and try the link again.";
+    });
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    errorEl.textContent = "";
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+
+    if (!name) { errorEl.textContent = "Please enter your name."; form.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errorEl.textContent = "Please enter a valid email address."; form.email.focus(); return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Signing you up…";
+
+    post({ action: "signup", name, email, website: form.website.value })
+      .then((res) => {
+        if (!res.success) throw new Error(res.error || "Something went wrong. Please try again.");
+        showDone(
+          res.alreadySignedUp ? "You're already on the list!" : "You're on the list!",
+          "We'll email " + email + " as soon as orders open for our next sale. Thank you for supporting Pack 106!"
+        );
+      })
+      .catch((err) => {
+        errorEl.textContent = err.message || "Something went wrong. Please try again.";
+        btn.disabled = false;
+        btn.textContent = "Notify me";
+      });
+  });
+}
+</script>
+
+</body>
+</html>

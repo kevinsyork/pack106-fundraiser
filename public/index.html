@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>Pack 106 Boston Butt Fundraiser</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f5f3;
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .container {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    background: #fff;
+  }
+
+  /* ================= HERO ================= */
+
+  .hero {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    background: #080808;
+    border-bottom: 6px solid #c82026;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0,0,0,.76) 0%,
+        rgba(0,0,0,.48) 43%,
+        rgba(0,0,0,.08) 73%,
+        rgba(0,0,0,.20) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(0,0,0,.35) 0%,
+        transparent 55%,
+        rgba(0,0,0,.25) 100%
+      );
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: absolute;
+    z-index: 2;
+    top: 28px;
+    left: 34px;
+    max-width: 700px;
+    color: #fff;
+  }
+
+  .troop-name {
+    font-size: clamp(44px, 6vw, 72px);
+    line-height: .9;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 3px 8px #000;
+  }
+
+  .fundraiser-title {
+    color: #e1262d;
+    font-size: clamp(32px, 5vw, 60px);
+    line-height: .95;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-top: 12px;
+    text-shadow: 0 3px 8px #000;
+  }
+
+  .tagline {
+    font-size: clamp(18px, 2.5vw, 29px);
+    font-weight: 800;
+    font-style: italic;
+    margin-top: 14px;
+    text-shadow: 0 3px 7px #000;
+    white-space: nowrap;
+  }
+
+  .price-ribbon {
+    display: inline-block;
+    margin-top: 38px;
+    background: #d5262c;
+    color: #fff;
+    padding: 12px 25px 10px;
+    font-size: clamp(36px, 5vw, 55px);
+    line-height: .9;
+    font-weight: 900;
+    box-shadow: 0 4px 12px rgba(0,0,0,.45);
+  }
+
+  .price-ribbon small {
+    font-size: .48em;
+    vertical-align: 10%;
+  }
+
+  .product-ribbon {
+    display: inline-block;
+    background: #092d54;
+    color: #fff;
+    padding: 7px 18px;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 3px 8px rgba(0,0,0,.35);
+  }
+
+  /* ================= PICKUP ================= */
+
+  .pickup-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: #f8f3e9;
+    border-bottom: 1px solid #ccc;
+    padding: 25px 24px 24px;
+  }
+
+  .pickup-item {
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 18px;
+    border-right: 1px solid #aaa;
+  }
+
+  .pickup-item:last-child {
+    border-right: 0;
+  }
+
+  .pickup-icon {
+    width: 55px;
+    height: 55px;
+    flex: 0 0 55px;
+    color: #c82026;
+  }
+
+  .pickup-label {
+    color: #092d54;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .pickup-value {
+    color: #c82026;
+    font-size: 22px;
+    line-height: 1.15;
+    font-weight: 900;
+    margin-top: 5px;
+  }
+
+  .pickup-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pickup-link:hover .pickup-value,
+  .pickup-link:hover .directions {
+    text-decoration: underline;
+  }
+
+  .directions {
+    color: #092d54;
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 5px;
+    text-decoration: underline;
+  }
+
+  /* ================= MAIN FORM ================= */
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 390px 1fr;
+    gap: 24px;
+    padding: 24px 34px 28px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid #d1d1d1;
+    border-radius: 11px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    overflow: hidden;
+  }
+
+  .step-header {
+    padding: 12px 18px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+
+  .step-header.red { background: #c82026; }
+  .step-header.blue { background: #092d54; }
+
+  .step-number {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #c82026;
+    margin-right: 8px;
+    font-size: 17px;
+  }
+
+  .step-header.blue .step-number {
+    color: #092d54;
+  }
+
+  .card-body {
+    padding: 22px;
+  }
+
+  .product-name {
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  .product-price {
+    color: #c82026;
+    font-size: 19px;
+    font-weight: 900;
+  }
+
+  .inventory-display {
+    color: #476b32;
+    font-size: 14px;
+    font-weight: 900;
+    margin: 16px 0 20px;
+  }
+
+  .quantity-label {
+    font-weight: 900;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .quantity {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .quantity button {
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 7px;
+    background: #c82026;
+    color: #fff;
+    font-size: 31px;
+    line-height: 1;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .quantity span {
+    width: 125px;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    background: #fff;
+    text-align: center;
+    font-size: 27px;
+    font-weight: 900;
+  }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #ddd;
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .total-amount {
+    font-size: 30px;
+  }
+
+  .button {
+    width: 100%;
+    border: 0;
+    border-radius: 7px;
+    padding: 14px 16px;
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+  }
+
+  .order-button,
+  .payment-button {
+    background: #092d54;
+    color: #fff;
+  }
+
+  .button:disabled {
+    opacity: .55;
+    cursor: wait;
+  }
+
+  .first-come {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 17px;
+    padding: 13px;
+    border: 1px solid #aab89d;
+    border-radius: 7px;
+    color: #263a1d;
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 700;
+    background: #f9fbf5;
+  }
+
+  .shield {
+    font-size: 25px;
+    color: #527a2c;
+  }
+
+  .thank-you {
+    margin-top: 20px;
+    padding: 19px;
+    border: 1px solid #e1a16a;
+    border-radius: 10px;
+    background: #fbf1df;
+  }
+
+  .thank-you h3 {
+    margin: 0 0 7px;
+    color: #c82026;
+    font-size: 22px;
+  }
+
+  .thank-you p {
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  /* ================= CUSTOMER / PAYMENT ================= */
+
+  .form-card-body {
+    padding: 20px;
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+  }
+
+  label {
+    display: block;
+    margin-top: 11px;
+    font-weight: 900;
+    font-size: 14px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 5px;
+    padding: 11px 12px;
+    border: 1px solid #c7c7c7;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+  }
+
+  textarea {
+    min-height: 105px;
+    resize: vertical;
+  }
+
+  .payment-card {
+    margin-top: 22px;
+  }
+
+  .payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  .payment-option-card {
+    min-height: 105px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid #aaa;
+    border-radius: 7px;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 900;
+    text-align: center;
+  }
+
+  .payment-option-card.selected {
+    border: 3px solid #092d54;
+    background: #f2f6fa;
+  }
+
+  .payment-logo {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 900;
+  }
+
+  .card-symbol {
+    width: 48px;
+    height: 30px;
+    border-radius: 4px;
+    background: linear-gradient(#17202a 0 45%, #e1262d 45% 58%, #17202a 58%);
+  }
+
+  .paypal-symbol { color: #0070ba; font-size: 35px; }
+  .venmo-symbol { color: #008cff; font-size: 35px; }
+
+  .secure-note {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 15px;
+    color: #444;
+    font-size: 13px;
+  }
+
+  /* ================= REVIEW / CONFIRMATION ================= */
+
+  .review, .confirmation {
+    margin: 28px auto;
+    padding: 28px;
+    border-radius: 12px;
+  }
+
+  .review-box,
+  .payment-box {
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    padding: 20px;
+    margin-top: 18px;
+  }
+
+  .review-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .review-row:last-child { border-bottom: 0; }
+
+  .review-total {
+    text-align: right;
+    margin-top: 15px;
+    font-size: 24px;
+    font-weight: 900;
+  }
+
+  .secondary-button {
+    background: #e5e5e5;
+    color: #111;
+  }
+
+  .order-number {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 900;
+    margin: 20px 0;
+  }
+
+  .warning {
+    background: #fff3cd;
+    border: 1px solid #ffeeba;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 20px;
+  }
+
+  .payment-option { display: none; }
+
+  /* ================= FOOTER ================= */
+
+  .footer {
+    background: #071b30;
+    border-top: 6px solid #c82026;
+    color: #fff;
+    text-align: center;
+    padding: 24px 20px 28px;
+  }
+
+  .footer-title {
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .footer-copy {
+    margin-top: 6px;
+    color: #ddd;
+    font-size: 14px;
+  }
+
+  .footer-thanks {
+    margin-top: 8px;
+    color: #e1262d;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 800;
+  }
+
+  @media (max-width: 850px) {
+    .hero { height: 430px; }
+
+    .hero-content {
+      left: 20px;
+      top: 22px;
+      max-width: calc(100% - 40px);
+    }
+
+    .main-grid {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+
+    .pickup-strip {
+      grid-template-columns: 1fr;
+      padding: 14px;
+    }
+
+    .pickup-item {
+      border-right: 0;
+      border-bottom: 1px solid #bbb;
+      padding: 14px 4px;
+    }
+
+    .pickup-item:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero { height: 360px; }
+
+    .troop-name { font-size: 40px; }
+    .fundraiser-title { font-size: 31px; }
+    .tagline { font-size: 17px; white-space: normal; }
+    .price-ribbon { margin-top: 22px; }
+
+    .field-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .payment-options {
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .payment-option-card {
+      min-height: 90px;
+      font-size: 12px;
+    }
+  }
+
+    /* Payment methods live only in Section 3. */
+    .payment-card .payment-options {
+      margin-top: 8px;
+    }
+
+    .payment-card .payment-option-card {
+      transition: border-color .15s ease, background .15s ease,
+                  box-shadow .15s ease;
+    }
+
+    .payment-card .payment-option-card.selected {
+      border: 3px solid #c82026;
+      background: #fff6f6;
+      box-shadow: 0 0 0 2px rgba(200,32,38,.10);
+    }
+
+
+    /* ===== FOUR STEP FUNDRAISER FLOW ===== */
+
+    .four-step-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    .four-step-grid .step-column {
+      min-width: 0;
+    }
+
+    .four-step-grid .card {
+      height: 100%;
+    }
+
+    .four-step-grid .payment-card {
+      margin-top: 0;
+    }
+
+    .four-step-grid .review-box {
+      margin-top: 0;
+    }
+
+    .four-step-grid .secondary-button {
+      margin-top: 10px;
+    }
+
+    .thank-you {
+      width: auto;
+      margin: 0 34px 28px;
+      text-align: center;
+    }
+
+    /* The four-step review is the customer-facing review.
+       Keep the old review page available to the existing JS, but don't
+       display it as a duplicate step on the landing page. */
+    #reviewPage { display: none !important; }
+
+    @media (max-width: 850px) {
+      .four-step-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .four-step-grid .payment-card {
+        margin-top: 0;
+      }
+
+      .thank-you {
+        margin-left: 20px;
+        margin-right: 20px;
+      }
+    }
+
+
+    /* ===== SYMMETRICAL FOUR-STEP LAYOUT ===== */
+
+    .four-step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      align-items: stretch;
+      gap: 24px;
+      padding: 28px 34px;
+    }
+
+    .four-step-grid .step-column {
+      display: flex;
+      min-width: 0;
+      align-items: stretch;
+    }
+
+    .four-step-grid .card {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .four-step-grid .card-body,
+    .four-step-grid .form-card-body {
+      flex: 1;
+    }
+
+    /* Keep the four boxes visually equal within each row. */
+    .four-step-grid .step-column:nth-child(1),
+    .four-step-grid .step-column:nth-child(2),
+    .four-step-grid .step-column:nth-child(3),
+    .four-step-grid .step-column:nth-child(4) {
+      min-height: 100%;
+    }
+
+    .four-step-grid .payment-card {
+      margin-top: 0;
+    }
+
+    /* Consistent button placement makes the lower cards feel balanced. */
+    .four-step-grid .card-body,
+    .four-step-grid .form-card-body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .four-step-grid .first-come {
+      margin-top: auto;
+    }
+
+    .four-step-grid .secure-note {
+      margin-top: auto;
+    }
+
+    .four-step-grid #placeOrderButton {
+      margin-top: 18px;
+    }
+
+    /* Full-width thank-you panel beneath the four equal cards. */
+    .thank-you {
+      width: auto;
+      margin: 0 34px 28px;
+      text-align: center;
+    }
+
+    /* ===== TABLET ===== */
+    @media (max-width: 850px) {
+
+      .four-step-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 20px 16px;
+      }
+
+      .four-step-grid .step-header {
+        font-size: 16px;
+        padding: 11px 12px;
+      }
+
+      .four-step-grid .step-number {
+        width: 27px;
+        height: 27px;
+        font-size: 15px;
+        margin-right: 5px;
+      }
+
+      .four-step-grid .card-body,
+      .four-step-grid .form-card-body {
+        padding: 16px;
+      }
+
+      .four-step-grid .payment-options {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .four-step-grid .payment-option-card {
+        min-height: 76px;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 10px 14px;
+      }
+
+      .four-step-grid .payment-logo {
+        width: 52px;
+        flex: 0 0 52px;
+      }
+
+      .thank-you {
+        margin-left: 16px;
+        margin-right: 16px;
+      }
+    }
+
+    /* ===== PHONE ===== */
+    @media (max-width: 600px) {
+
+      body {
+        background: #fff;
+      }
+
+      .container {
+        width: 100%;
+      }
+
+      .approved-hero {
+        border-bottom: 4px solid #c82026;
+      }
+
+      .pickup-strip {
+        grid-template-columns: 1fr;
+        padding: 6px 14px;
+      }
+
+      .pickup-item {
+        min-height: 0;
+        width: 100%;
+        justify-content: flex-start;
+        text-align: left;
+        border-right: 0;
+        border-bottom: 1px solid #ccc;
+        padding: 14px 8px;
+      }
+
+      .pickup-item:last-child {
+        border-bottom: 0;
+      }
+
+      .pickup-icon {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+      }
+
+      .pickup-value {
+        font-size: 18px;
+      }
+
+      .four-step-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        gap: 16px;
+        padding: 16px 12px 20px;
+      }
+
+      .four-step-grid .step-column {
+        width: 100%;
+      }
+
+      .four-step-grid .step-header {
+        font-size: 18px;
+        padding: 12px 14px;
+      }
+
+      .four-step-grid .step-number {
+        width: 29px;
+        height: 29px;
+        font-size: 16px;
+        margin-right: 7px;
+      }
+
+      .four-step-grid .card-body,
+      .four-step-grid .form-card-body {
+        padding: 18px;
+      }
+
+      .product-name {
+        font-size: 22px;
+      }
+
+      .quantity button {
+        width: 52px;
+        height: 52px;
+      }
+
+      .quantity span {
+        width: 110px;
+      }
+
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .four-step-grid .payment-options {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .four-step-grid .payment-option-card {
+        min-height: 72px;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 12px 16px;
+        text-align: left;
+      }
+
+      .four-step-grid .payment-logo {
+        width: 52px;
+        flex: 0 0 52px;
+      }
+
+      .button {
+        min-height: 50px;
+      }
+
+      .thank-you {
+        margin: 0 12px 20px;
+        padding: 22px 16px;
+      }
+
+      .thank-you h3 {
+        font-size: 22px;
+      }
+
+      .thank-you p:last-child {
+        font-size: 18px;
+      }
+
+      .footer {
+        padding: 22px 14px 26px;
+      }
+    }
+
+
+    /* Lightweight text hero -- no embedded image */
+    .text-hero { min-height: 330px; display: flex; align-items: center; justify-content: flex-start; padding: 42px 48px; background: linear-gradient(135deg, #071b30 0%, #092d54 58%, #123f68 100%); border-bottom: 6px solid #c82026; color: #fff; line-height: 1.05; }
+    .hero-text { max-width: 720px; }
+    .hero-troop { font-size: clamp(42px, 6vw, 72px); font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
+    .hero-title { margin-top: 8px; color: #e1262d; font-size: clamp(32px, 5vw, 58px); font-weight: 900; text-transform: uppercase; }
+    .hero-tagline { margin-top: 14px; font-size: clamp(18px, 2.5vw, 28px); font-weight: 800; font-style: italic; }
+    .hero-price { display: inline-block; margin-top: 28px; padding: 11px 22px; background: #c82026; font-size: clamp(34px, 5vw, 52px); font-weight: 900; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+    .hero-price span { font-size: .45em; vertical-align: 15%; }
+    .hero-product { display: inline-block; margin-left: 8px; padding: 10px 16px; background: #fff; color: #092d54; font-size: 17px; font-weight: 900; letter-spacing: 1px; vertical-align: 12%; }
+    @media (max-width: 600px) { .text-hero { min-height: 300px; padding: 32px 22px; } .hero-product { display: block; width: fit-content; margin: 12px 0 0; } }
+
+
+    .approved-hero {
+      background: #080808;
+      line-height: 0;
+      overflow: hidden;
+    }
+
+    .approved-hero img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+
+    .important-note {
+      margin-top: auto;
+      padding: 16px 14px;
+      border: 2px solid #c82026;
+      border-radius: 8px;
+      background: #fff7f7;
+      color: #092d54;
+      font-size: 14px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .important-note strong {
+      font-weight: 900;
+    }
+
+</style>
+
+
+<style>
+/* =========================================================
+   FINAL 2 x 2 SYMMETRICAL STEP LAYOUT
+   ========================================================= */
+
+.main-grid.four-step-grid {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 32px 30px;
+
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: 1fr 1fr !important;
+
+  gap: 24px !important;
+  align-items: stretch !important;
+}
+
+/* Every column is a grid cell, not a content-sized column. */
+.main-grid.four-step-grid > .step-column {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+/* Every box fills its entire grid cell. */
+.main-grid.four-step-grid > .step-column > .card {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 500px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Keep the content inside the cards balanced. */
+.main-grid.four-step-grid .card-body,
+.main-grid.four-step-grid .form-card-body {
+  flex: 1 1 auto !important;
+}
+
+/* Payment and review boxes are NOT allowed to collapse to content height. */
+.main-grid.four-step-grid #reviewCard,
+.main-grid.four-step-grid #paymentCard {
+  min-height: 500px !important;
+}
+
+/* Put the main action toward the bottom of the card. */
+.main-grid.four-step-grid #orderCard .first-come {
+  margin-top: auto !important;
+}
+
+.main-grid.four-step-grid #paymentCard #placeOrderButton {
+  margin-top: auto !important;
+}
+
+/* Make the review/payment boxes visually match the first two. */
+.main-grid.four-step-grid .review-box {
+  flex: 0 0 auto;
+}
+
+.main-grid.four-step-grid .payment-options {
+  margin-bottom: 18px;
+}
+
+/* Full-width thank-you section. */
+.thank-you {
+  width: calc(100% - 64px) !important;
+  max-width: 1056px !important;
+  margin: 0 auto 30px !important;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 850px) and (min-width: 601px) {
+
+  .main-grid.four-step-grid {
+    padding: 22px 20px 26px;
+    gap: 18px !important;
+  }
+
+  .main-grid.four-step-grid > .step-column > .card,
+  .main-grid.four-step-grid #reviewCard,
+  .main-grid.four-step-grid #paymentCard {
+    min-height: 540px !important;
+  }
+
+  .thank-you {
+    width: calc(100% - 40px) !important;
+  }
+}
+
+/* =========================================================
+   PHONE — ONE COLUMN, EQUAL WIDTH, NATURAL HEIGHT
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .main-grid.four-step-grid {
+    width: 100%;
+    padding: 14px 12px 20px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 14px !important;
+  }
+
+  .main-grid.four-step-grid > .step-column {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: none !important;
+  }
+
+  .main-grid.four-step-grid > .step-column > .card,
+  .main-grid.four-step-grid #reviewCard,
+  .main-grid.four-step-grid #paymentCard {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  /* Comfortable phone padding. */
+  .main-grid.four-step-grid .card-body,
+  .main-grid.four-step-grid .form-card-body {
+    padding: 18px !important;
+  }
+
+  /* Payment choices become large, easy-to-hit buttons. */
+  .main-grid.four-step-grid .payment-options {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .main-grid.four-step-grid .payment-option-card {
+    min-height: 64px !important;
+    width: 100% !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    padding: 12px 16px !important;
+  }
+
+  .main-grid.four-step-grid .payment-logo {
+    width: 52px;
+    flex: 0 0 52px;
+  }
+
+  .thank-you {
+    width: calc(100% - 24px) !important;
+    margin: 0 12px 20px !important;
+  }
+}
+</style>
+
+
+<style id="final-layout">
+  /* =========================================================
+     PACK 106 — FINAL SYMMETRICAL FOUR-STEP LAYOUT
+     ========================================================= */
+
+  .main-grid.four-step-grid {
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    padding: 28px 32px !important;
+
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: 560px 560px !important;
+    grid-auto-rows: 560px !important;
+
+    gap: 24px !important;
+    align-items: stretch !important;
+  }
+
+  .main-grid.four-step-grid > .step-card {
+    width: 100% !important;
+    height: 560px !important;
+    min-height: 560px !important;
+    max-height: 560px !important;
+    margin: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .main-grid.four-step-grid > .step-card .step-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: auto !important;
+  }
+
+  .main-grid.four-step-grid .step-header {
+    flex: 0 0 auto !important;
+  }
+
+  /* Step 1 */
+  .main-grid.four-step-grid #orderCard .first-come {
+    margin-top: auto !important;
+  }
+
+  /* Step 3 */
+  .inline-review {
+    margin-top: 0 !important;
+  }
+
+  .review-next {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 7px;
+    background: #f2f6fa;
+    color: #092d54;
+    text-align: center;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .main-grid.four-step-grid #reviewCard .secondary-button {
+    margin-top: 9px;
+  }
+
+  /* Step 4 */
+  .payment-prompt {
+    margin-top: 0;
+    font-weight: 800;
+  }
+
+  .main-grid.four-step-grid #paymentCard .payment-options {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .main-grid.four-step-grid #paymentCard .payment-option-card {
+    width: 100% !important;
+    min-height: 86px !important;
+  }
+
+  .place-order-final {
+    margin-top: auto !important;
+  }
+
+  .customer-note {
+    margin-top: auto;
+    padding-top: 18px;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  /* Full-width centered thank-you. */
+  .thank-you {
+    width: min(1056px, calc(100% - 64px)) !important;
+    margin: 0 auto 30px !important;
+    text-align: center !important;
+  }
+
+  /* =========================================================
+     MOBILE — TRUE SINGLE COLUMN
+     ========================================================= */
+
+  @media (max-width: 600px) {
+
+    .main-grid.four-step-grid {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 14px 12px 20px !important;
+
+      display: flex !important;
+      flex-direction: column !important;
+
+      gap: 14px !important;
+    }
+
+    .main-grid.four-step-grid > .step-card {
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: 0 !important;
+      overflow: visible !important;
+    }
+
+    .main-grid.four-step-grid > .step-card .step-body {
+      overflow: visible !important;
+      min-height: 0 !important;
+    }
+
+    .main-grid.four-step-grid #paymentCard .payment-options {
+      grid-template-columns: 1fr !important;
+    }
+
+    .main-grid.four-step-grid #paymentCard .payment-option-card {
+      min-height: 72px !important;
+      flex-direction: row !important;
+      justify-content: flex-start !important;
+      text-align: left !important;
+      padding: 12px 16px !important;
+    }
+
+    .thank-you {
+      width: calc(100% - 24px) !important;
+      margin: 0 12px 20px !important;
+    }
+  }
+
+  /* =========================================================
+     SALE COMPLETE BANNER (end of 2026 sale)
+     ========================================================= */
+
+  .sale-closed {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 28px 30px;
+    background: linear-gradient(135deg, #071b30 0%, #092d54 58%, #123f68 100%);
+    border-bottom: 6px solid #c82026;
+    color: #fff;
+    text-align: center;
+  }
+
+  .sale-closed::before,
+  .sale-closed::after {
+    content: "\269C";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 150px;
+    line-height: 1;
+    color: rgba(255, 255, 255, .06);
+    pointer-events: none;
+  }
+
+  .sale-closed::before { left: 18px; }
+  .sale-closed::after  { right: 18px; }
+
+  .sale-closed-inner {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .sale-closed-badge {
+    display: inline-block;
+    padding: 7px 16px;
+    background: #c82026;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .3);
+  }
+
+  .sale-closed-title {
+    margin: 16px 0 12px;
+    font-size: clamp(28px, 4.6vw, 44px);
+    font-weight: 900;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .sale-closed-text {
+    margin: 0 auto;
+    max-width: 640px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, .9);
+  }
+
+  .sale-closed-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #fff;
+    color: #092d54;
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.3;
+    text-align: left;
+  }
+
+  .sale-closed-next svg {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    color: #c82026;
+  }
+
+  .sale-closed-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 14px 24px;
+    background: #c82026;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+    transition: background .15s ease, transform .15s ease;
+  }
+
+  .sale-closed-cta svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  .sale-closed-cta:hover { background: #a8191f; transform: translateY(-1px); }
+
+  .sale-closed-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sale-closed-cta { transition: none; }
+    .sale-closed-cta:hover { transform: none; }
+  }
+
+  /* Ordering off between sales: hide pickup details and the order form.
+     Remove the "orders-closed" class on #orderPage to show them again. */
+  .orders-closed .pickup-strip,
+  .orders-closed .main-grid {
+    display: none !important;
+  }
+
+  @media (max-width: 600px) {
+    .sale-closed { padding: 26px 18px 24px; }
+    .sale-closed-cta { font-size: 15px; padding: 13px 18px; }
+    .sale-closed::before,
+    .sale-closed::after { display: none; }
+    .sale-closed-text { font-size: 16px; }
+    .sale-closed-next { font-size: 16px; padding: 11px 14px; }
+  }
+</style>
+
+</head>
+
+<body>
+
+<div class="container orders-closed" id="orderPage">
+
+  <!-- ORDERS NOT OPEN YET BANNER -->
+  <section class="sale-closed" role="status">
+    <div class="sale-closed-inner">
+
+      <div class="sale-closed-badge">Coming This Spring</div>
+
+      <h1 class="sale-closed-title">
+        Pack 106 Boston Butt Sale
+      </h1>
+
+      <p class="sale-closed-text">
+        Smoked Boston butts, $50 each, to support our Cub Scouts.
+        Pickup is Saturday, April 17, 2027 at Uchee Lodge.
+      </p>
+
+      <div class="sale-closed-next">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"
+                fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M7 3v4M17 3v4M3 9h18"
+                fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round"/>
+        </svg>
+        <span>Orders open soon. Sign up below and we'll let you know.</span>
+      </div>
+
+      <div>
+        <a class="sale-closed-cta" href="/notify">
+          Get notified when orders open
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h13M13 6l6 6-6 6"
+                  fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="text-hero">
+    <div class="hero-text">
+      <div class="hero-troop">Cub Scout Pack 106</div>
+      <div class="hero-title">Boston Butt Fundraiser</div>
+      <div class="hero-tagline">Great BBQ. Great Cause. Homer, Georgia.</div>
+      <div class="hero-price">$50 <span>EACH</span></div>
+      <span class="hero-product">SMOKED BOSTON BUTTS</span>
+    </div>
+  </section>
+
+
+  <section class="pickup-strip">
+
+    <div class="pickup-item">
+
+      <svg class="pickup-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="16" rx="2"
+              fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M7 3v4M17 3v4M3 9h18"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round"/>
+        <path d="M7 13h3M14 13h3M7 17h3M14 17h3"
+              fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round"/>
+      </svg>
+
+      <div>
+        <div class="pickup-label">Pickup Date</div>
+        <div class="pickup-value">
+          Saturday<br>April 17, 2027
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="pickup-item">
+
+      <svg class="pickup-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"
+                fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 7v5l3 2"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <div>
+        <div class="pickup-label">Pickup Time</div>
+        <div class="pickup-value">3:00 – 4:00 PM</div>
+      </div>
+
+    </div>
+
+
+    <div class="pickup-item">
+
+      <a
+        class="pickup-link"
+        href="https://www.google.com/maps/search/?api=1&query=34.32064381987675,-83.479983545341"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        <svg class="pickup-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"
+                fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="12" cy="9" r="2.4"
+                  fill="none" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+
+        <div>
+          <div class="pickup-label">Pickup Location</div>
+          <div class="pickup-value">Uchee Lodge</div>
+          <div class="directions">Click for directions</div>
+        </div>
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <main class="main-grid four-step-grid">
+
+  <!-- STEP 1 -->
+  <section class="card step-card" id="orderCard">
+
+    <div class="step-header blue">
+      <span class="step-number">1</span>
+      Your Order
+    </div>
+
+    <div class="card-body step-body">
+
+      <div class="product-name">
+        Smoked Boston Butt
+      </div>
+
+      <div class="product-price">
+        $50.00 each
+      </div>
+
+      <div id="inventoryMessage" class="inventory-display">
+        Checking availability...
+      </div>
+
+      <div class="quantity-label">
+        QUANTITY
+      </div>
+
+      <div class="quantity">
+        <button type="button" onclick="changeQuantity(-1)">-</button>
+        <span id="quantity">1</span>
+        <button type="button" onclick="changeQuantity(1)">+</button>
+      </div>
+
+      <div class="total-row">
+        <span>TOTAL</span>
+        <span class="total-amount">
+          $<span id="total">50.00</span>
+        </span>
+      </div>
+
+      <div class="first-come">
+        <span class="shield">✓</span>
+        <span>
+          Orders are filled on a
+          <strong>first-come, first-served</strong>
+          basis.<br>
+          Inventory is updated in real time.
+        </span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STEP 2 -->
+  <section class="card step-card" id="customerCard">
+
+    <div class="step-header blue">
+      <span class="step-number">2</span>
+      Customer Information
+    </div>
+
+    <div class="form-card-body step-body">
+
+      <label for="name">
+        Name *
+      </label>
+
+      <input
+        type="text"
+        id="name"
+        autocomplete="name"
+        placeholder="Enter your name">
+
+
+      <label for="phone">
+        Phone *
+      </label>
+
+      <input
+        type="tel"
+        id="phone"
+        autocomplete="tel"
+        placeholder="Enter your phone number">
+
+
+      <label for="email">
+        Email
+      </label>
+
+      <input
+        type="email"
+        id="email"
+        autocomplete="email"
+        placeholder="Enter your email address">
+
+
+      <div class="customer-note important-note">
+        <strong>
+          Your information is used only to process your order
+          and coordinate pickup.
+        </strong>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STEP 3 -->
+  <section class="card step-card" id="reviewCard">
+
+    <div class="step-header blue">
+      <span class="step-number">3</span>
+      Review Order
+    </div>
+
+    <div class="card-body step-body">
+
+      <div class="review-box inline-review">
+
+        <div class="review-row">
+          <span>Product</span>
+          <strong>Smoked Boston Butt</strong>
+        </div>
+
+        <div class="review-row">
+          <span>Quantity</span>
+          <strong id="reviewQuantity">1</strong>
+        </div>
+
+        <div class="review-row">
+          <span>Price</span>
+          <strong>$50.00 each</strong>
+        </div>
+
+        <div class="review-row">
+          <span>Name</span>
+          <strong id="reviewName"></strong>
+        </div>
+
+        <div class="review-row">
+          <span>Phone</span>
+          <strong id="reviewPhone"></strong>
+        </div>
+
+        <div class="review-row">
+          <span>Email</span>
+          <strong id="reviewEmail"></strong>
+        </div>
+
+        <div class="review-row">
+          <span>Payment</span>
+          <strong id="reviewPayment">
+            Select in Step 4
+          </strong>
+        </div>
+
+        <div class="review-total">
+          Total:
+          $<span id="reviewTotal"></span>
+        </div>
+
+      </div>
+
+      <div class="review-next">
+        Verify your order above, then continue to
+        Step 4 to select your payment method.
+      </div>
+
+      <button
+        class="button order-button"
+        onclick="reviewOrder()">
+        REVIEW ORDER
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- STEP 4 -->
+  <section class="card step-card" id="paymentCard">
+
+    <div class="step-header blue">
+      <span class="step-number">4</span>
+      Select Payment Method
+    </div>
+
+    <div class="form-card-body step-body">
+
+      <input
+        type="hidden"
+        id="paymentMethod"
+        value="">
+
+      <p class="payment-prompt">
+        Select how you would like to pay:
+      </p>
+
+      <div class="payment-options">
+
+        <div
+          class="payment-option-card"
+          onclick="selectPayment('Credit Card / Apple Pay', this)">
+
+          <div class="payment-logo">
+            <span class="card-symbol"></span>
+          </div>
+
+          <div>
+            Credit Card<br>
+            Apple Pay
+          </div>
+
+        </div>
+
+
+        <div
+          class="payment-option-card"
+          onclick="selectPayment('PayPal', this)">
+
+          <div class="payment-logo paypal-symbol">
+            P
+          </div>
+
+          <div>
+            PayPal
+          </div>
+
+        </div>
+
+
+        <div
+          class="payment-option-card"
+          onclick="selectPayment('Venmo', this)">
+
+          <div class="payment-logo venmo-symbol">
+            V
+          </div>
+
+          <div>
+            Venmo
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="secure-note">
+        🔒
+        <span>
+          Payment is completed after your order is submitted.
+        </span>
+      </div>
+
+      <button
+        class="button order-button place-order-final"
+        id="placeOrderButton"
+        onclick="placeOrder()">
+        PLACE ORDER
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+
+
+<section class="thank-you">
+
+        <h3>♥ &nbsp; THANK YOU!</h3>
+
+        <p>
+          Your purchase helps provide life-changing
+          Scouting experiences for our youth.
+        </p>
+
+        <p style="margin-top:10px;font-style:italic;font-weight:800;">
+          We appreciate your support!
+        </p>
+
+      </section>
+
+  <footer class="footer">
+
+    <div class="footer-title">
+      ⚜ &nbsp; PREPARED. FOR LIFE. &nbsp; ⚜
+    </div>
+
+    <div class="footer-copy">
+      Building character. Strengthening values. Creating leaders.
+    </div>
+
+    <div class="footer-thanks">
+      Thank you for supporting Pack 106!
+    </div>
+
+  </footer>
+
+</div>
+
+<script>
+
+
+  // =====================================
+  // VARIABLES
+  // =====================================
+
+let quantity = 1;
+
+const price = 50;
+
+// TODO before opening the sale: the Pack's own payment links (see CLAUDE.md).
+const PAYMENT_LINKS = {
+  card: "TODO-PACK-CARD-LINK",
+  paypal: "TODO-PACK-PAYPAL-LINK",
+  venmo: "TODO-PACK-VENMO-LINK",
+};
+
+let availableInventory = 0;
+
+
+
+
+  // Visual payment cards mirror the existing paymentMethod field.
+  function selectPayment(method, element) {
+
+    document.getElementById("paymentMethod").value = method;
+
+    document
+      .querySelectorAll(".payment-option-card")
+      .forEach(function(card) {
+        card.classList.remove("selected");
+      });
+
+    if (element) {
+      element.classList.add("selected");
+    }
+
+    const reviewPayment =
+      document.getElementById("reviewPayment");
+
+    if (reviewPayment) {
+      reviewPayment.textContent = method;
+    }
+
+  }
+
+
+  // =====================================
+  // CHANGE QUANTITY
+  // =====================================
+
+  function changeQuantity(amount) {
+
+    quantity += amount;
+
+    if (quantity < 1) {
+      quantity = 1;
+    }
+
+    if (
+      availableInventory > 0 &&
+      quantity > availableInventory
+    ) {
+      quantity = availableInventory;
+    }
+
+    updateQuantityDisplay();
+
+  }
+
+
+  // =====================================
+  // UPDATE QUANTITY DISPLAY
+  // =====================================
+
+  function updateQuantityDisplay() {
+
+    document.getElementById("quantity")
+      .textContent = quantity;
+
+    document.getElementById("total")
+      .textContent =
+      (quantity * price).toFixed(2);
+
+  }
+
+
+  // =====================================
+  // LOAD INVENTORY
+  // =====================================
+
+  function loadInventory() {
+
+    fetch("/api/inventory", {
+
+      method: "GET",
+
+      headers: {
+        "Accept": "application/json"
+      }
+
+    })
+
+      .then(function(response) {
+
+        return response.json().then(function(result) {
+
+          if (!response.ok || result.success === false) {
+            throw new Error(result.error || "Unable to check inventory.");
+          }
+
+          return result;
+
+        });
+
+      })
+
+      .then(function(result) {
+
+        availableInventory =
+          Number(result.remainingInventory) || 0;
+
+        if (availableInventory <= 0) {
+
+          document.getElementById(
+            "inventoryMessage"
+          ).textContent = "SOLD OUT";
+
+          document.getElementById(
+            "inventoryMessage"
+          ).style.color = "#b00020";
+
+          quantity = 0;
+
+          document.getElementById(
+            "quantity"
+          ).textContent = "0";
+
+          document.querySelector(
+            ".quantity"
+          ).style.display = "none";
+
+          document.querySelector(
+            ".order-button"
+          ).disabled = true;
+
+          return;
+
+        }
+
+        document.getElementById(
+          "inventoryMessage"
+        ).textContent =
+          availableInventory +
+          " Boston Butt" +
+          (availableInventory === 1 ? "" : "s") +
+          " available";
+
+        if (quantity > availableInventory) {
+          quantity = availableInventory;
+        }
+
+        updateQuantityDisplay();
+
+      })
+
+      .catch(function(error) {
+
+        document.getElementById(
+          "inventoryMessage"
+        ).textContent =
+          "Inventory Error: " + error.message;
+
+        document.getElementById(
+          "inventoryMessage"
+        ).style.color = "#b00020";
+
+      });
+
+  }
+
+
+  // =====================================
+  // REVIEW ORDER
+  // =====================================
+
+  function reviewOrder() {
+
+    const name =
+      document.getElementById("name")
+        .value
+        .trim();
+
+    const phone =
+      document.getElementById("phone")
+        .value
+        .trim();
+
+    const email =
+      document.getElementById("email")
+        .value
+        .trim();
+
+    if (!name || !phone) {
+
+      alert(
+        "Please enter your name and phone number."
+      );
+
+      return;
+
+    }
+
+    document.getElementById("reviewQuantity")
+      .textContent = quantity;
+
+    document.getElementById("reviewName")
+      .textContent = name;
+
+    document.getElementById("reviewPhone")
+      .textContent = phone;
+
+    document.getElementById("reviewEmail")
+      .textContent =
+      email || "Not provided";
+
+    const paymentMethod =
+      document.getElementById("paymentMethod")
+        .value;
+
+    document.getElementById("reviewPayment")
+      .textContent =
+      paymentMethod || "Select payment method below";
+
+    document.getElementById("reviewTotal")
+      .textContent =
+      (quantity * price).toFixed(2);
+
+    document.getElementById("reviewCard")
+      .scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+  }
+
+
+
+  // =====================================
+  // EDIT ORDER
+  // =====================================
+
+  function editOrder() {
+
+    document.getElementById("orderCard")
+      .scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+  }
+
+
+
+  // =====================================
+  // PLACE ORDER
+  // =====================================
+
+
+  function continueToPayment() {
+
+    const paymentCard =
+      document.getElementById("paymentCard");
+
+    paymentCard.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }
+
+  function placeOrder() {
+
+
+    const name =
+      document.getElementById("name")
+        .value
+        .trim();
+
+
+    const phone =
+      document.getElementById("phone")
+        .value
+        .trim();
+
+
+    const email =
+      document.getElementById("email")
+        .value
+        .trim();
+
+
+    const paymentMethod =
+      document.getElementById("paymentMethod")
+        .value;
+
+    if (!paymentMethod) {
+
+      alert(
+        "Please select a payment method."
+      );
+
+      document.getElementById("paymentCard")
+        .scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+      return;
+
+    }
+
+
+
+    const order = {
+
+      name: name,
+
+      phone: phone,
+
+      email: email,
+
+      paymentMethod: paymentMethod,
+
+      quantity: quantity
+
+    };
+
+
+
+    const button =
+      document.getElementById("placeOrderButton");
+
+
+    button.disabled = true;
+
+
+    button.textContent =
+      "SUBMITTING...";
+
+
+
+    fetch("/api/order", {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+
+      body: JSON.stringify(order)
+
+    })
+
+      .then(function(response) {
+
+        return response.json().then(function(result) {
+
+          if (!response.ok || result.success === false) {
+            throw new Error(result.error || "There was a problem submitting your order.");
+          }
+
+          return result;
+
+        });
+
+      })
+
+      .then(function(result) {
+
+        const page = document.getElementById("orderPage");
+
+        page.innerHTML = `
+          <div class="confirmation" style="display:block;max-width:900px;margin:40px auto;padding:30px;">
+            <h1>Thank You!</h1>
+
+            <p>Your Boston Butt order has been received.</p>
+
+            <div class="order-number">
+              Order ${result.orderNumber}
+            </div>
+
+            <p>
+              Amount Due:
+              <strong>$${Number(result.total).toFixed(2)}</strong>
+            </p>
+
+            <div class="warning">
+              <strong>Your order is not paid yet.</strong>
+              <br><br>
+              Please complete your payment below.
+            </div>
+
+            <div class="payment-box">
+              <h2>Complete Your Payment</h2>
+
+              ${
+                paymentMethod === "Credit Card / Apple Pay"
+                  ? `<a class="button payment-button"
+                       href="${PAYMENT_LINKS.card}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                       PAY WITH CARD / APPLE PAY
+                     </a>`
+                  : ""
+              }
+
+              ${
+                paymentMethod === "PayPal"
+                  ? `<a class="button payment-button"
+                       href="${PAYMENT_LINKS.paypal}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                       PAY WITH PAYPAL
+                     </a>`
+                  : ""
+              }
+
+              ${
+                paymentMethod === "Venmo"
+                  ? `<a class="button payment-button"
+                       href="${PAYMENT_LINKS.venmo}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                       PAY WITH VENMO
+                     </a>`
+                  : ""
+              }
+            </div>
+
+            <p style="margin-top:25px;">
+              Please save your order number for pickup.
+            </p>
+          </div>
+        `;
+
+      })
+
+      .catch(function(error) {
+
+        alert(
+          "There was a problem submitting your order.\n\n" +
+          error.message
+        );
+
+        button.disabled = false;
+
+        button.textContent = "PLACE ORDER";
+
+      });
+
+  }
+
+loadInventory();
+
+</script>
+</body>
+</html>
