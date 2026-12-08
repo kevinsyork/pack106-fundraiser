@@ -255,7 +255,9 @@
   /* ===== PACK 106 THEME: Cub Scout blue and gold, Nunito + Fredoka ===== */
   body, button, input, select, textarea { font-family: "Nunito", Arial, Helvetica, sans-serif; }
   .hero-troop, .hero-title, .sale-closed-title, .step-header, .footer-title,
-  .thank-you h3, .product-name, h1, h2 { font-family: "Fredoka", "Nunito", Arial, sans-serif; letter-spacing: .3px; }
+  .thank-you h3, .product-name, h1, h2 { font-family: "Fredoka", "Nunito", Arial, sans-serif; font-weight: 700 !important; letter-spacing: .3px; text-shadow: none !important; }
+  /* Fredoka only ships up to 700; asking for 900 made browsers fake a bolder weight, which looked blurry. */
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
   .hero-title { color: #fdc116; }
   .hero-price, .price-ribbon, .quantity button, .sale-closed-badge, .sale-closed-cta { color: #002855 !important; }
   .sale-closed-cta svg { color: #002855; }
