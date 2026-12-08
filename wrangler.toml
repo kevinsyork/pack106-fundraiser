@@ -18,5 +18,5 @@ binding = "ASSETS"
 # Master switch for taking orders. "true" = sale open, anything else = closed.
 ORDERS_OPEN = "false"
 
-# TODO: the Pack's own Apps Script Web App /exec URL (see CLAUDE.md, "First-time setup").
-APPS_SCRIPT_URL = "https://script.google.com/macros/s/TODO-PACK-DEPLOYMENT-ID/exec"
+# The Pack's Apps Script Web App /exec URL (live deployment).
+APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyUDa_3O72YwkKT940oEA5dx0G_sj74ZBCLGjKoNcCIoxSvjRZIpMGMKFzlVg5LN2LE/exec"

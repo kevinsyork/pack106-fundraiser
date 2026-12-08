@@ -50,7 +50,7 @@ Then deploy the script (new version → update deployment) and the Worker.
 
 - Worker: `npx wrangler deploy` (after `npx wrangler login`). Pushing to GitHub does not deploy.
 - Script: `npx @google/clasp push` updates HEAD only. To go live: `npx @google/clasp create-version "description"`, then `npx @google/clasp update-deployment <live deployment ID> -V <version>`.
-- Live deployment ID: (not created yet)
+- Live deployment ID: `AKfycbyUDa_3O72YwkKT940oEA5dx0G_sj74ZBCLGjKoNcCIoxSvjRZIpMGMKFzlVg5LN2LE` (created 2026-12-08)
 
 ## Notes
 
