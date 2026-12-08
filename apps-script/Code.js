@@ -645,8 +645,8 @@ Thank you for supporting Pack 106!
     '<div style="font-family:Arial,Helvetica,sans-serif;' +
     'max-width:650px;margin:auto;color:#222;">' +
 
-      '<div style="background:#092d54;color:#fff;' +
-      'padding:22px;text-align:center;border-bottom:6px solid #c82026;">' +
+      '<div style="background:#003f87;color:#fff;' +
+      'padding:22px;text-align:center;border-bottom:6px solid #fdc116;">' +
 
         '<div style="font-size:28px;font-weight:900;">' +
           'Pack 106' +
@@ -661,7 +661,7 @@ Thank you for supporting Pack 106!
 
       '<div style="padding:24px;">' +
 
-        '<h2 style="color:#c82026;margin-top:0;">' +
+        '<h2 style="color:#0b4f9c;margin-top:0;">' +
           'Thank You for Supporting Pack 106!' +
         '</h2>' +
 
@@ -671,7 +671,7 @@ Thank you for supporting Pack 106!
         '<div style="background:#f5f7f9;border:1px solid #ddd;' +
         'border-radius:8px;padding:18px;margin:20px 0;">' +
 
-          '<h3 style="color:#092d54;margin-top:0;">' +
+          '<h3 style="color:#003f87;margin-top:0;">' +
             'Order Information' +
           '</h3>' +
 
@@ -698,10 +698,10 @@ Thank you for supporting Pack 106!
         '</div>' +
 
 
-        '<div style="background:#fff7e8;border:2px solid #c82026;' +
+        '<div style="background:#fff7e8;border:2px solid #fdc116;' +
         'border-radius:8px;padding:18px;margin:20px 0;">' +
 
-          '<h3 style="color:#092d54;margin-top:0;">' +
+          '<h3 style="color:#003f87;margin-top:0;">' +
             'Pickup Information' +
           '</h3>' +
 
@@ -712,7 +712,7 @@ Thank you for supporting Pack 106!
           '<p>' +
             '<a href="https://www.google.com/maps/search/?api=1&query=' +
             '34.32064381987675,-83.479983545341" ' +
-            'style="color:#c82026;font-weight:900;">' +
+            'style="color:#0b4f9c;font-weight:900;">' +
             'Get Directions' +
             '</a>' +
           '</p>' +
@@ -721,7 +721,7 @@ Thank you for supporting Pack 106!
             '<a href="' +
             calendarUrl +
             '" style="display:inline-block;' +
-            'background:#c82026;color:#fff;' +
+            'background:#fdc116;color:#002855;' +
             'padding:13px 18px;border-radius:6px;' +
             'text-decoration:none;font-weight:900;">' +
             'ADD PICKUP TO GOOGLE CALENDAR' +
@@ -742,7 +742,7 @@ Thank you for supporting Pack 106!
         '</p>' +
 
 
-        '<p style="color:#092d54;font-size:18px;' +
+        '<p style="color:#003f87;font-size:18px;' +
         'font-weight:900;text-align:center;">' +
           'Thank you for supporting Pack 106!' +
         '</p>' +

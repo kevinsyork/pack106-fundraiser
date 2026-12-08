@@ -264,8 +264,8 @@ function sendAnnouncementEmail_(email, name, subject, message, unsubscribeUrl) {
   const htmlBody =
     '<div style="font-family:Arial,Helvetica,sans-serif;max-width:650px;margin:auto;color:#222;">' +
 
-      '<div style="background:#092d54;color:#fff;padding:22px;text-align:center;' +
-      'border-bottom:6px solid #c82026;">' +
+      '<div style="background:#003f87;color:#fff;padding:22px;text-align:center;' +
+      'border-bottom:6px solid #fdc116;">' +
         '<div style="font-size:28px;font-weight:900;">Pack 106</div>' +
         '<div style="font-size:18px;font-weight:700;">Boston Butt Fundraiser</div>' +
       '</div>' +
@@ -274,11 +274,11 @@ function sendAnnouncementEmail_(email, name, subject, message, unsubscribeUrl) {
         '<p>' + escapeHtml_(greeting) + '</p>' +
         '<p>' + escapeHtml_(message).replace(/\r?\n/g, '<br>') + '</p>' +
         '<p style="text-align:center;margin:28px 0;">' +
-          '<a href="' + SITE_URL + '" style="display:inline-block;background:#c82026;' +
-          'color:#fff;padding:14px 22px;border-radius:6px;text-decoration:none;' +
+          '<a href="' + SITE_URL + '" style="display:inline-block;background:#fdc116;' +
+          'color:#002855;padding:14px 22px;border-radius:6px;text-decoration:none;' +
           'font-weight:900;">VISIT PACK106.UCHEELODGE.COM</a>' +
         '</p>' +
-        '<p style="color:#092d54;font-weight:900;text-align:center;">' +
+        '<p style="color:#003f87;font-weight:900;text-align:center;">' +
           'Thank you for supporting Pack 106!' +
         '</p>' +
       '</div>' +

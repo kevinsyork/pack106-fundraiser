@@ -7,7 +7,7 @@
   <meta name="description" content="Sign up to hear when Pack 106 opens orders for its next Boston butt fundraiser.">
 
 <style>
-  /* Matches the order page: navy #092d54, red #c82026, white; Arial, heavy weights. */
+  /* Matches the order page: navy #003f87, red #fdc116, white; Arial, heavy weights. */
   * { box-sizing: border-box; }
 
   body {
@@ -32,8 +32,8 @@
     position: relative;
     overflow: hidden;
     padding: 40px 28px 96px;
-    background: linear-gradient(135deg, #071b30 0%, #092d54 58%, #123f68 100%);
-    border-bottom: 6px solid #c82026;
+    background: linear-gradient(135deg, #002855 0%, #003f87 58%, #1f63b5 100%);
+    border-bottom: 6px solid #fdc116;
     color: #fff;
     text-align: center;
   }
@@ -68,7 +68,8 @@
   .badge {
     display: inline-block;
     padding: 7px 16px;
-    background: #c82026;
+    background: #fdc116;
+    color: #002855;
     font-size: 14px;
     font-weight: 900;
     letter-spacing: 1.5px;
@@ -101,14 +102,14 @@
     margin: -64px auto 40px;
     padding: 30px 30px 26px;
     background: #fff;
-    border-top: 6px solid #092d54;
+    border-top: 6px solid #003f87;
     border-radius: 8px;
     box-shadow: 0 10px 30px rgba(9, 45, 84, .18);
   }
 
   .card h2 {
     margin: 0 0 6px;
-    color: #092d54;
+    color: #003f87;
     font-size: 24px;
     font-weight: 900;
   }
@@ -122,7 +123,7 @@
   label {
     display: block;
     margin: 16px 0 7px;
-    color: #092d54;
+    color: #003f87;
     font-weight: 900;
   }
 
@@ -140,7 +141,7 @@
 
   input:focus {
     outline: none;
-    border-color: #092d54;
+    border-color: #003f87;
     box-shadow: 0 0 0 3px rgba(9, 45, 84, .18);
   }
 
@@ -159,9 +160,9 @@
     margin-top: 22px;
     border: 0;
     border-radius: 6px;
-    background: #c82026;
-    color: #fff;
-    font: 900 18px Arial, Helvetica, sans-serif;
+    background: #fdc116;
+    color: #002855;
+    font: 900 18px "Nunito", Arial, Helvetica, sans-serif;
     letter-spacing: .5px;
     text-transform: uppercase;
     cursor: pointer;
@@ -169,7 +170,7 @@
   }
 
   .submit:hover { background: #a8191f; }
-  .submit:focus-visible { outline: 3px solid #092d54; outline-offset: 3px; }
+  .submit:focus-visible { outline: 3px solid #003f87; outline-offset: 3px; }
   .submit:disabled { opacity: .65; cursor: wait; }
 
   .error {
@@ -197,7 +198,7 @@
     height: 64px;
     margin: 4px auto 12px;
     color: #fff;
-    background: #092d54;
+    background: #003f87;
     border-radius: 50%;
     display: grid;
     place-items: center;
@@ -217,7 +218,7 @@
   .home-link {
     display: inline-block;
     margin-top: 14px;
-    color: #c82026;
+    color: #0b4f9c;
     font-weight: 900;
     text-decoration: none;
   }
@@ -234,8 +235,8 @@
   footer {
     margin-top: auto;
     padding: 26px 20px;
-    background: #092d54;
-    border-top: 6px solid #c82026;
+    background: #003f87;
+    border-top: 6px solid #fdc116;
     color: #fff;
     text-align: center;
   }
@@ -250,7 +251,21 @@
     .lead { font-size: 16px; }
     .card { padding: 24px 20px 22px; }
   }
+
+  /* ===== PACK 106 THEME: Cub Scout blue and gold, Nunito + Fredoka ===== */
+  body, button, input, select, textarea { font-family: "Nunito", Arial, Helvetica, sans-serif; }
+  .hero-troop, .hero-title, .sale-closed-title, .step-header, .footer-title,
+  .thank-you h3, .product-name, h1, h2 { font-family: "Fredoka", "Nunito", Arial, sans-serif; letter-spacing: .3px; }
+  .hero-title { color: #fdc116; }
+  .hero-price, .price-ribbon, .quantity button, .sale-closed-badge, .sale-closed-cta { color: #002855 !important; }
+  .sale-closed-cta svg { color: #002855; }
+  .footer-thanks { color: #fdc116; }
+  .step-header.red .step-number { color: #002855; }
+  .step-header.red { color: #002855; }
 </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
 <body>

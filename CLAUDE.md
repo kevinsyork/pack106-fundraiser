@@ -15,6 +15,10 @@ An order page for Cub Scout Pack 106 (Homer, Ga.) Boston butt sale. Copied from 
 - Order numbers: `PK-0001`…
 - Hard-coded in `public/index.html` (pickup strip, hero, closed banner, `price`) and in `sendConfirmationEmail` in `apps-script/Code.js` (text, HTML and calendar dates `20270417T150000/20270417T160000`). The sheet's `Products` tab holds the price the backend charges and the starting inventory.
 
+## Look
+
+Cub Scout blue `#003f87` (dark `#002855`, light `#1f63b5`, text `#0b4f9c`) and gold `#fdc116`, with dark-blue text on gold. Fonts: Nunito (body) and Fredoka (headings) from Google Fonts. The theme overrides are in the "PACK 106 THEME" block at the end of the first `<style>` in `public/index.html`. The same colors are used in `notify.html`, `Admin.html` and the emails in `Code.js` and `Notify.js`.
+
 ## How it works
 
 - `public/` holds static files the Worker serves through the `ASSETS` binding. The hero is HTML/CSS text (`.text-hero`), not a photo; the Troop photo had "Troop 106" and "$40" baked in.

@@ -333,12 +333,12 @@
     .notify-panel {
       margin-top: 34px;
       padding-top: 24px;
-      border-top: 3px solid #092d54;
+      border-top: 3px solid #003f87;
     }
 
     .notify-panel h2 {
       margin: 0 0 6px;
-      color: #092d54;
+      color: #003f87;
     }
 
     .notify-help {
@@ -352,7 +352,7 @@
       padding: 14px;
       border-radius: 8px;
       background: #f2f6fa;
-      color: #092d54;
+      color: #003f87;
       font-weight: bold;
       line-height: 1.5;
     }
@@ -384,12 +384,12 @@
 
     .notify-test {
       background: #e8edf2;
-      color: #092d54;
+      color: #003f87;
     }
 
     .notify-send {
-      background: #c82026;
-      color: #fff;
+      background: #fdc116;
+      color: #002855;
     }
 
     .notify-panel button:disabled {
@@ -1276,7 +1276,7 @@ function markPickedUp(orderNumber) {
 function setNotifyStatus(text, color) {
   const el = document.getElementById("notifyStatus");
   el.textContent = text;
-  el.style.color = color || "#092d54";
+  el.style.color = color || "#003f87";
 }
 
 
@@ -1402,7 +1402,7 @@ function sendNotifyAll() {
         text += " " + result.failed + " could not be sent (bad addresses?).";
       }
 
-      setNotifyStatus(text, result.remaining || result.failed ? "#b00020" : "#092d54");
+      setNotifyStatus(text, result.remaining || result.failed ? "#b00020" : "#003f87");
       loadNotifyStats();
 
     })
